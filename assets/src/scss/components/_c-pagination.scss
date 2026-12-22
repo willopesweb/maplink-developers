@@ -15,8 +15,8 @@ $component-name: c-pagination;
 	width: 100%;
 
 	.page-numbers {
-		background-color: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.12);
+		background-color: rgba(var(--overlay-rgb), 0.04);
+		border: 1px solid rgba(var(--overlay-rgb), 0.12);
 		border-radius: rem(8);
 		color: var(--pagination-color);
 		padding: rem(7) rem(14);

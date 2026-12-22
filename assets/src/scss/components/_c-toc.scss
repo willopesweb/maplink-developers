@@ -1,0 +1,94 @@
+$component-name: c-toc;
+
+/* "On this page" bar: sticks below the header in long articles */
+.#{$component-name} {
+	background: var(--toc-background);
+	border: 1px solid rgba(var(--overlay-rgb), 0.15);
+	border-radius: rem(10);
+	font-size: rem(15);
+	margin-bottom: $global-module-size;
+	position: sticky;
+	top: calc(#{$header-height} + #{rem(8)});
+	z-index: 2;
+
+	&[hidden] {
+		display: none;
+	}
+
+	/* Keeps anchors from landing under the bar */
+	&:not([hidden]) ~ .l-single__content [id] {
+		scroll-margin-top: rem(64);
+	}
+
+	summary {
+		align-items: center;
+		cursor: pointer;
+		display: flex;
+		font-weight: 600;
+		gap: rem(10);
+		list-style: none;
+		min-height: rem(44);
+		padding: 0 rem(16);
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			border-bottom: 2px solid var(--theme-color-3);
+			border-right: 2px solid var(--theme-color-3);
+			content: "";
+			flex-shrink: 0;
+			height: rem(8);
+			margin-left: auto;
+			rotate: 45deg;
+			width: rem(8);
+		}
+	}
+
+	&[open] summary::after {
+		rotate: 225deg;
+	}
+
+	&__label {
+		flex-shrink: 0;
+	}
+
+	&__current {
+		color: var(--color-on-navy-muted);
+		font-weight: 400;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	ul {
+		background: var(--toc-background);
+		border: 1px solid rgba(var(--overlay-rgb), 0.15);
+		border-radius: rem(10);
+		box-shadow: var(--theme-box-shadow);
+		left: -1px;
+		max-height: 60vh;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: rem(8);
+		position: absolute;
+		right: -1px;
+		top: calc(100% + #{rem(6)});
+	}
+
+	a {
+		border-radius: rem(8);
+		display: block;
+		overflow-wrap: anywhere;
+		padding: rem(10) rem(12);
+
+		&:hover,
+		&:focus,
+		&[aria-current] {
+			background-color: rgba(var(--overlay-rgb), 0.08);
+			color: var(--theme-color-3);
+		}
+	}
+}

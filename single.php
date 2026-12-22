@@ -19,13 +19,30 @@ if (!isset($current_language)) {
 
       <h1 class="l-page__title"><?php the_title(); ?></h1>
     </header>
+    <?php
+    $toc_label = "Nesta página";
+    if ($current_language === 'en_US') {
+      $toc_label = "On this page";
+    } elseif ($current_language === 'es_ES') {
+      $toc_label = "En esta página";
+    }
+    // Preenchido por toc.ts; só aparece em artigos com várias seções
+    ?>
+    <details class="c-toc js-toc" hidden>
+      <summary>
+        <span class="c-toc__label"><?= esc_html($toc_label) ?></span>
+        <span class="c-toc__current js-toc-current"></span>
+      </summary>
+      <ul></ul>
+    </details>
     <section class="l-single__content">
       <?php the_content(); ?>
     </section>
     <div class="l-single__posts">
       <?php
-      $previous_post = get_previous_post();
-      $next_post = get_next_post();
+      $adjacent_posts = get_menu_adjacent_posts(get_the_ID());
+      $previous_post = $adjacent_posts['previous'];
+      $next_post = $adjacent_posts['next'];
       if ($previous_post) {
         $prev_title = "Artigo anterior";
         if ($current_language === 'en_US') {

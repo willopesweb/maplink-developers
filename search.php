@@ -11,15 +11,18 @@ $query_term = esc_html(get_search_query());
 $title = $wp_query->found_posts . ' resultados para &ldquo;' . $query_term . '&rdquo;';
 $titleNoResults = 'Nenhum resultado encontrado para &ldquo;' . $query_term . '&rdquo;';
 $subtitleNoResults = "Tente refazer a pesquisa usando outros termos";
+$suggestionsLabel = "Ou navegue pela documentação:";
 
 if ($current_language === 'en_US') {
   $title = $wp_query->found_posts . ' results for &ldquo;' . $query_term . '&rdquo;';
   $titleNoResults = 'No results found for &ldquo;' . $query_term . '&rdquo;';
   $subtitleNoResults = "Try refining your search using different terms";
+  $suggestionsLabel = "Or browse the documentation:";
 } elseif ($current_language === 'es_ES') {
   $title = $wp_query->found_posts . ' resultados para &ldquo;' . $query_term . '&rdquo;';
   $titleNoResults = 'Ningún resultado encontrado para &ldquo;' . $query_term . '&rdquo;';
   $subtitleNoResults = "Intenta refinar tu búsqueda usando otros términos";
+  $suggestionsLabel = "O navega por la documentación:";
 }
 
 ?>
@@ -39,7 +42,6 @@ if ($current_language === 'en_US') {
       ?>
     </header>
     <section class="l-page__archive">
-      <h1 class="screen-readers-only">Posts</h1>
       <?php
       if (have_posts()) :
         while (have_posts()) :
@@ -51,6 +53,16 @@ if ($current_language === 'en_US') {
           <?php
           theme_custom_pagination();
           ?>
+        </div>
+      <?php else : ?>
+        <div class="l-page__suggestions">
+          <?= renderSearchForm() ?>
+          <p><?= esc_html($suggestionsLabel) ?></p>
+          <ul>
+            <?php foreach (list_categories() as $category) : ?>
+              <li><a href="<?= esc_url($category['link']) ?>"><?= esc_html($category['nome']) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
         </div>
       <?php endif; ?>
     </section>

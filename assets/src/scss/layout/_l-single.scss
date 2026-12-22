@@ -103,7 +103,7 @@ $layout-name: l-single;
 		}
 
 		code {
-			background-color: rgba(255, 255, 255, 0.08);
+			background-color: rgba(var(--overlay-rgb), 0.08);
 			border-radius: rem(4);
 			color: var(--theme-color-3);
 			font-size: rem(16);
@@ -159,7 +159,7 @@ $layout-name: l-single;
 		}
 
 		blockquote {
-			background: linear-gradient(120deg, rgba(75, 0, 127, 0.4), rgba(61, 0, 104, 0.5));
+			background: var(--quote-background);
 			border-left: 3px solid var(--theme-color-3);
 			border-radius: rem(10);
 			color: var(--text-color-1);

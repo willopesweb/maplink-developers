@@ -1,6 +1,6 @@
 <?php
 
-function categoriesMenu($showPosts = true)
+function categoriesMenu()
 {
   $categories = list_categories();
   $activeCategory = (!is_search() && get_the_category()) ? get_the_category()[0]->cat_ID : 0;
@@ -24,33 +24,60 @@ function categoriesMenu($showPosts = true)
         echo '</span>';
       }
 
-      if ($showPosts === true) {
-        echo '<p>' . $categoryName . '</p>';
-      } else {
-        echo '<a style="width: 100%;" href="' . $categoria_completa['link'] . '">' . $categoryName . '</a>';
-      }
-
+      echo '<p>' . $categoryName . '</p>';
       echo '</span>';
 
-      if ($showPosts === true) {
+      echo '<ul class="l-menu__submenu js-submenu ' . ($activeCategory === $categoryId ? "is-submenu-open" : "") . '">';
 
-        echo '<ul class="l-menu__submenu js-submenu ' . ($activeCategory === $categoryId ? "is-submenu-open" : "") . '">';
+      $posts = get_posts_by_category($categoryId);
+      foreach ($posts as $post) {
+        $postId = $post['id'];
+        $postLink = esc_url($post['link']);
+        $postTitle = esc_html($post['title']);
 
-        $posts = get_posts_by_category($categoryId);
-        foreach ($posts as $post) {
-          $postId = $post['id'];
-          $postLink = esc_url($post['link']);
-          $postTitle = esc_html($post['title']);
-
-          echo '<li><a class="' . ($activePost === $postId ? 'is-active' : '') . '" href="' . $postLink . '" title="' . $postTitle . '">' . $postTitle . '</a></li>';
-        }
-
-        echo '</ul>';
+        echo '<li><a class="' . ($activePost === $postId ? 'is-active' : '') . '" href="' . $postLink . '" title="' . $postTitle . '">' . $postTitle . '</a></li>';
       }
+
+      echo '</ul>';
       echo '</li>';
     }
 
     echo '</ul>';
     echo '</nav>';
   }
+}
+
+// Retorna o artigo anterior e o próximo seguindo a mesma ordem do menu lateral
+function get_menu_adjacent_posts($post_id)
+{
+  $categories = list_categories();
+  $menu_category_ids = array_column($categories, 'id');
+  $ordered_ids = array();
+
+  foreach ($categories as $category) {
+    foreach (get_posts_by_category($category['id']) as $post) {
+      // Um artigo em várias categorias conta só uma vez, na categoria que o menu destaca como ativa
+      $post_categories = get_the_category($post['id']);
+      $main_category_id = !empty($post_categories) ? $post_categories[0]->term_id : 0;
+
+      if (in_array($main_category_id, $menu_category_ids, true) && $main_category_id !== $category['id']) {
+        continue;
+      }
+
+      if (!in_array($post['id'], $ordered_ids, true)) {
+        $ordered_ids[] = $post['id'];
+      }
+    }
+  }
+
+  $position = array_search($post_id, $ordered_ids, true);
+
+  if ($position === false) {
+    return array('previous' => null, 'next' => null);
+  }
+
+  return array(
+    'previous' => isset($ordered_ids[$position - 1]) ? get_post($ordered_ids[$position - 1]) : null,
+    'next' => isset($ordered_ids[$position + 1]) ? get_post($ordered_ids[$position + 1]) : null,
+  );
 }

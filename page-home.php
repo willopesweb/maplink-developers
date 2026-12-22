@@ -44,15 +44,7 @@ if (!isset($current_language)) {
 
 <section class="l-home__apis" id="apis">
   <div class="l-home__apis-header">
-    <span class="c-section-label"><?php
-                                  if ($current_language === 'en_US') {
-                                    echo esc_html('Platform APIs');
-                                  } elseif ($current_language === 'es_ES') {
-                                    echo esc_html('APIs de Platform');
-                                  } else {
-                                    echo esc_html('APIs da Platform');
-                                  }
-                                  ?></span>
+    <span class="c-section-label">Platform</span>
     <h2 class="l-home__apis-title"><?php
                                     if ($current_language === 'en_US') {
                                       echo esc_html('Explore our APIs');

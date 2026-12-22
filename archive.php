@@ -9,7 +9,6 @@ get_header();
       <h1 class="l-page__title"><?= single_cat_title() ?></h1>
     </header>
     <section class="l-page__archive">
-      <h1 class="screen-readers-only">Posts</h1>
       <?php
       $paged = get_query_var('paged') ? get_query_var('paged') : 1;
       $current_category = get_queried_object();

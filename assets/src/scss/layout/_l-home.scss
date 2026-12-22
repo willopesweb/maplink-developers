@@ -101,8 +101,8 @@ $layout-name: l-home;
 	}
 
 	&__api {
-		background-color: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.08);
+		background-color: rgba(var(--overlay-rgb), 0.04);
+		border: 1px solid rgba(var(--overlay-rgb), 0.08);
 		border-radius: rem(16);
 		display: flex;
 		flex-direction: column;
@@ -174,7 +174,7 @@ $layout-name: l-home;
 	}
 
 	&__about {
-		color: #fff;
+		color: var(--text-color-2);
 		padding: $global-module-size * 4 0;
 	}
 
