@@ -46,3 +46,38 @@ function categoriesMenu()
     echo '</nav>';
   }
 }
+
+// Retorna o artigo anterior e o próximo seguindo a mesma ordem do menu lateral
+function get_menu_adjacent_posts($post_id)
+{
+  $categories = list_categories();
+  $menu_category_ids = array_column($categories, 'id');
+  $ordered_ids = array();
+
+  foreach ($categories as $category) {
+    foreach (get_posts_by_category($category['id']) as $post) {
+      // Um artigo em várias categorias conta só uma vez, na categoria que o menu destaca como ativa
+      $post_categories = get_the_category($post['id']);
+      $main_category_id = !empty($post_categories) ? $post_categories[0]->term_id : 0;
+
+      if (in_array($main_category_id, $menu_category_ids, true) && $main_category_id !== $category['id']) {
+        continue;
+      }
+
+      if (!in_array($post['id'], $ordered_ids, true)) {
+        $ordered_ids[] = $post['id'];
+      }
+    }
+  }
+
+  $position = array_search($post_id, $ordered_ids, true);
+
+  if ($position === false) {
+    return array('previous' => null, 'next' => null);
+  }
+
+  return array(
+    'previous' => isset($ordered_ids[$position - 1]) ? get_post($ordered_ids[$position - 1]) : null,
+    'next' => isset($ordered_ids[$position + 1]) ? get_post($ordered_ids[$position + 1]) : null,
+  );
+}

@@ -40,8 +40,9 @@ if (!isset($current_language)) {
     </section>
     <div class="l-single__posts">
       <?php
-      $previous_post = get_previous_post();
-      $next_post = get_next_post();
+      $adjacent_posts = get_menu_adjacent_posts(get_the_ID());
+      $previous_post = $adjacent_posts['previous'];
+      $next_post = $adjacent_posts['next'];
       if ($previous_post) {
         $prev_title = "Artigo anterior";
         if ($current_language === 'en_US') {
