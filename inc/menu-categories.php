@@ -1,6 +1,6 @@
 <?php
 
-function categoriesMenu($showPosts = true)
+function categoriesMenu()
 {
   $categories = list_categories();
   $activeCategory = (!is_search() && get_the_category()) ? get_the_category()[0]->cat_ID : 0;
@@ -24,29 +24,21 @@ function categoriesMenu($showPosts = true)
         echo '</span>';
       }
 
-      if ($showPosts === true) {
-        echo '<p>' . $categoryName . '</p>';
-      } else {
-        echo '<a style="width: 100%;" href="' . $categoria_completa['link'] . '">' . $categoryName . '</a>';
-      }
-
+      echo '<p>' . $categoryName . '</p>';
       echo '</span>';
 
-      if ($showPosts === true) {
+      echo '<ul class="l-menu__submenu js-submenu ' . ($activeCategory === $categoryId ? "is-submenu-open" : "") . '">';
 
-        echo '<ul class="l-menu__submenu js-submenu ' . ($activeCategory === $categoryId ? "is-submenu-open" : "") . '">';
+      $posts = get_posts_by_category($categoryId);
+      foreach ($posts as $post) {
+        $postId = $post['id'];
+        $postLink = esc_url($post['link']);
+        $postTitle = esc_html($post['title']);
 
-        $posts = get_posts_by_category($categoryId);
-        foreach ($posts as $post) {
-          $postId = $post['id'];
-          $postLink = esc_url($post['link']);
-          $postTitle = esc_html($post['title']);
-
-          echo '<li><a class="' . ($activePost === $postId ? 'is-active' : '') . '" href="' . $postLink . '" title="' . $postTitle . '">' . $postTitle . '</a></li>';
-        }
-
-        echo '</ul>';
+        echo '<li><a class="' . ($activePost === $postId ? 'is-active' : '') . '" href="' . $postLink . '" title="' . $postTitle . '">' . $postTitle . '</a></li>';
       }
+
+      echo '</ul>';
       echo '</li>';
     }
 

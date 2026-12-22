@@ -3,7 +3,7 @@
 	/* Brand colors */
 	--theme-color-1: #4b007f;
 	--theme-color-2: #ff6700;
-	--theme-color-3: #a74ff3;
+	--theme-color-3: #c58cf8;
 	--theme-color-4: rgba(255, 255, 255, 0.12);
 	--theme-color-5: #f2f2f2;
 
@@ -23,6 +23,7 @@
 	--header-background: rgba(8, 6, 18, 0.6);
 	--header-background-scrolled: rgba(8, 6, 18, 0.88);
 	--panel-background: linear-gradient(to bottom, rgba(24, 17, 41, 0.99) 0%, rgba(8, 6, 18, 1) 100%);
+	--toc-background: #26222c;
 	--quote-background: linear-gradient(120deg, rgba(75, 0, 127, 0.4), rgba(61, 0, 104, 0.5));
 
 	--main-text-color: var(--text-color-1);
@@ -31,6 +32,11 @@
 	--theme-font-family: "Outfit", sans-serif;
 	--theme-box-shadow: 0 16px 38px -12px rgba(75, 0, 127, 0.42);
 	--theme-transition: 0.5s all ease;
+}
+
+/* Editor red, lightened to be readable on dark */
+:root:not(.light-theme) {
+	--wp--preset--color--vivid-red: #ff7a7a;
 }
 
 body {

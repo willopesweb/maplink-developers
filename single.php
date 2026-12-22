@@ -19,6 +19,22 @@ if (!isset($current_language)) {
 
       <h1 class="l-page__title"><?php the_title(); ?></h1>
     </header>
+    <?php
+    $toc_label = "Nesta página";
+    if ($current_language === 'en_US') {
+      $toc_label = "On this page";
+    } elseif ($current_language === 'es_ES') {
+      $toc_label = "En esta página";
+    }
+    // Preenchido por toc.ts; só aparece em artigos com várias seções
+    ?>
+    <details class="c-toc js-toc" hidden>
+      <summary>
+        <span class="c-toc__label"><?= esc_html($toc_label) ?></span>
+        <span class="c-toc__current js-toc-current"></span>
+      </summary>
+      <ul></ul>
+    </details>
     <section class="l-single__content">
       <?php the_content(); ?>
     </section>

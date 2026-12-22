@@ -2,18 +2,27 @@ const mobileBtn = document.querySelector<HTMLElement>(".js-mobile-btn");
 const mobileMenu = document.querySelector(".js-mobile-menu");
 
 if (mobileBtn && mobileMenu) {
-  mobileBtn.addEventListener("click", () => {
-    const isOpen = mobileMenu.classList.toggle("is-open");
-    document.body.classList.toggle("body-locked");
+  const setMenuOpen = (isOpen: boolean) => {
+    mobileMenu.classList.toggle("is-open", isOpen);
+    document.body.classList.toggle("body-locked", isOpen);
     mobileBtn.setAttribute("aria-expanded", String(isOpen));
+  };
+  const isMenuOpen = () => mobileMenu.classList.contains("is-open");
+
+  mobileBtn.addEventListener("click", () => setMenuOpen(!isMenuOpen()));
+
+  document.addEventListener("click", (e) => {
+    const target = e.target as Node;
+    if (isMenuOpen() && !mobileMenu.contains(target) && !mobileBtn.contains(target)) {
+      setMenuOpen(false);
+    }
   });
 
-  mobileMenu.querySelectorAll(".js-link-scroll").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenu.classList.remove("is-open");
-      document.body.classList.remove("body-locked");
-      mobileBtn.setAttribute("aria-expanded", "false");
-    });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isMenuOpen()) {
+      setMenuOpen(false);
+      mobileBtn.focus();
+    }
   });
 }
 

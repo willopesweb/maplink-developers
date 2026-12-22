@@ -92,6 +92,12 @@ function list_categories()
 //Retorna todos os posts pelo ID da categoria
 function get_posts_by_category($category_id)
 {
+  // O menu é exibido duas vezes por página (lateral e celular)
+  static $cache = array();
+  if (isset($cache[$category_id])) {
+    return $cache[$category_id];
+  }
+
   $args = array(
     'cat' => $category_id,
     'posts_per_page' => -1,
@@ -120,6 +126,8 @@ function get_posts_by_category($category_id)
     wp_reset_postdata();
   }
 
+
+  $cache[$category_id] = $posts_array;
 
   return $posts_array;
 }

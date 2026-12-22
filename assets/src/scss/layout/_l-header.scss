@@ -1,7 +1,11 @@
 $layout-name: l-header;
 $header-height: 72px;
 $header-medium: 600;
-$desktop: 1200;
+
+/* The header fills up in steps, so items never get squeezed */
+$show-languages: 1024;
+$show-cta: 1200;
+$show-search: 1400;
 
 .#{$layout-name} {
 	@include container;
@@ -36,7 +40,7 @@ $desktop: 1200;
 	&__languages-mobile {
 		border-bottom: 1px solid rgba(var(--overlay-rgb), 0.1);
 
-		@include breakpoint($desktop) {
+		@include breakpoint($show-languages) {
 			display: none;
 		}
 
@@ -63,17 +67,31 @@ $desktop: 1200;
 	&__languages {
 		display: none;
 
-		@include breakpoint($desktop) {
+		@include breakpoint($show-languages) {
+			align-items: center;
+			color: rgba(var(--overlay-rgb), 0.75);
 			display: flex;
+			position: relative;
+
+			svg {
+				height: rem(18);
+				left: rem(12);
+				pointer-events: none;
+				position: absolute;
+				width: rem(18);
+			}
 
 			select {
 				background-color: transparent;
 				border: 1px solid rgba(var(--overlay-rgb), 0.2);
 				border-radius: 9999px;
-				color: rgba(var(--overlay-rgb), 0.7);
+				color: inherit;
 				font-family: var(--theme-font-family);
 				font-size: rem(14);
-				min-width: rem(120);
+				font-weight: 600;
+				height: rem(44);
+				padding: 0 rem(8) 0 rem(36);
+				width: auto;
 
 				&:hover {
 					border-color: rgba(var(--overlay-rgb), 0.5);
@@ -82,7 +100,8 @@ $desktop: 1200;
 			}
 
 			option {
-				color: #000;
+				background-color: var(--body-background-color);
+				color: var(--text-color-1);
 			}
 		}
 	}
@@ -90,6 +109,7 @@ $desktop: 1200;
 	&__buttons {
 		align-items: center;
 		display: flex;
+		flex-shrink: 0;
 		gap: $global-module-size / 2;
 		justify-content: flex-end;
 	}
@@ -97,8 +117,9 @@ $desktop: 1200;
 	&__cta {
 		display: none;
 
-		@include breakpoint($desktop) {
+		@include breakpoint($show-cta) {
 			display: flex;
+			white-space: nowrap;
 			width: max-content;
 		}
 	}
@@ -106,15 +127,15 @@ $desktop: 1200;
 	&__logo {
 		align-items: center;
 		display: flex;
-		flex-basis: 200px;
+		flex: 0 1 auto;
 		height: 100%;
-		justify-content: center;
-		max-width: rem(200);
+		min-width: 0;
 
 		img {
 			height: 100%;
 			max-width: 100%;
 			object-fit: contain;
+			object-position: left center;
 		}
 
 		.l-header__logo-light,
@@ -208,7 +229,11 @@ $desktop: 1200;
 			color: var(--theme-color-2);
 		}
 
-		@include breakpoint($desktop) {
+		@include breakpoint(950) {
+			font-size: rem(20);
+		}
+
+		@include breakpoint($show-search) {
 			display: none;
 		}
 	}
@@ -216,10 +241,15 @@ $desktop: 1200;
 	&__search {
 		display: none;
 
-		@include breakpoint($desktop) {
-			align-items: center;
-			display: flex;
-			justify-content: center;
+		@include breakpoint($show-search) {
+			display: block;
+			flex: 1 1 0;
+			max-width: rem(400);
+			min-width: 0;
+
+			.#{$layout-name}__search-form {
+				min-width: 0;
+			}
 		}
 	}
 
@@ -246,7 +276,7 @@ $desktop: 1200;
 			width: 100%;
 		}
 
-		@include breakpoint($desktop) {
+		@include breakpoint($show-search) {
 			display: none;
 		}
 	}
@@ -257,12 +287,7 @@ $desktop: 1200;
 		display: flex;
 		flex-direction: row;
 		height: rem(50);
-		min-width: rem(300);
 		position: relative;
-
-		@include breakpoint(1200) {
-			min-width: rem(400);
-		}
 
 		label {
 			width: 100%;

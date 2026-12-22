@@ -50,6 +50,7 @@ $layout-name: l-menu;
 				border-right: 2px solid var(--theme-color-3);
 				content: "";
 				display: flex;
+				flex-shrink: 0;
 				height: rem(8);
 				rotate: 44deg;
 				transition: var(--theme-transition);
@@ -72,10 +73,14 @@ $layout-name: l-menu;
 		gap: rem(10);
 		max-height: 0;
 		overflow: hidden;
-		transition: max-height 0.8s ease-in-out;
+		transition: max-height 0.8s ease-in-out, visibility 0.8s;
+		visibility: hidden;
 
 		&.is-submenu-open {
 			max-height: 3000px;
+
+			/* Not "visible": it would show through a closed mobile menu */
+			visibility: inherit;
 		}
 
 		a {

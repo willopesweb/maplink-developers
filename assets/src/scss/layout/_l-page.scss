@@ -89,6 +89,39 @@ $layout-name: l-page;
 	&__archive {
 		display: grid;
 		gap: $global-module-size;
+		grid-template-columns: minmax(0, 1fr);
+		overflow-wrap: anywhere;
 		width: 100%;
+	}
+
+	&__suggestions {
+		p {
+			margin-bottom: $global-module-size / 2;
+			margin-top: $global-module-size;
+		}
+
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: $global-module-size / 2;
+		}
+
+		a {
+			align-items: center;
+			border: 1px solid rgba(var(--overlay-rgb), 0.25);
+			border-radius: 9999px;
+			color: var(--theme-color-3);
+			display: flex;
+			font-weight: 600;
+			min-height: rem(44);
+			padding: 0 rem(18);
+			transition: var(--theme-transition);
+
+			&:hover,
+			&:focus {
+				border-color: var(--theme-color-2);
+				color: var(--theme-color-2);
+			}
+		}
 	}
 }

@@ -15,7 +15,14 @@
 	/* Darkest brand orange, readable as text on light gray */
 	--theme-color-2: #b34700;
 	--theme-color-3: #4b007f;
+	--toc-background: #fff;
 	--theme-color-4: rgba(22, 22, 22, 0.12);
+
+	/* Editor text colors (POST, GET...), darkened to be readable */
+	--wp--preset--color--luminous-vivid-orange: #b34700;
+	--wp--preset--color--luminous-vivid-amber: #855800;
+	--wp--preset--color--vivid-green-cyan: #00704a;
+	--wp--preset--color--vivid-cyan-blue: #0567a0;
 	color-scheme: light;
 
 	/* Flat background: no grid, lights or glow */

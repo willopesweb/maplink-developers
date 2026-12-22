@@ -60,6 +60,11 @@ body::before {
 	}
 }
 
+/* Inner pages have the side menu where the light would be */
+body:not(.home) .bg-lights {
+	display: none;
+}
+
 /* Ensure all page content renders above the background layer.
    Excludes .l-header (sticky) and .c-backtotop (fixed) so their
    position values are not overridden by this higher-specificity rule. */
