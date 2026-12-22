@@ -16,6 +16,7 @@ $home_link = ["Institucional", "Página Institucional da Maplink Cloud"];
 $support_link = ["Suporte", "Tire suas dúvidas ou fale conosco"];
 $collection_link = ["Collection", "Confira a collection com exemplos para testar"];
 $status_link = ["Status", "Confira o status de nossos serviços"];
+$dark_theme_label = "Tema escuro";
 
 
 if ($current_language === 'en_US') {
@@ -24,12 +25,14 @@ if ($current_language === 'en_US') {
   $support_link = ["Support", "Contact us about any problem or question"];
   $collection_link = ["Collection", "Check out our collection with examples to test"];
   $status_link = ["Status", "Check the status of our services"];
+  $dark_theme_label = "Dark theme";
 } elseif ($current_language === 'es_ES') {
   $skip = "Saltar al contenido";
   $home_link = ["Institucional", "Página institucional de Maplink Cloud"];
   $support_link = ["Soporte", "Contáctanos para cualquier problema o pregunta."];
   $collection_link = ["Collection", "Consulte la colleciton con ejemplos para probar."];
   $status_link = ["Status", "Confira el estado de nuestros servicios"];
+  $dark_theme_label = "Tema oscuro";
 }
 
 $search_query = get_search_query();
@@ -53,6 +56,12 @@ elseif ($current_language === 'es_ES') $lang_bcp47 = 'es';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <script>
+    // Aplica o tema salvo antes da primeira pintura, evitando o "flash" do tema escuro
+    try {
+      if (localStorage.getItem("maplink-theme") === "light") document.documentElement.classList.add("light-theme");
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <title><?= $title ?> | <?php bloginfo('name'); ?></title>
@@ -66,9 +75,7 @@ elseif ($current_language === 'es_ES') $lang_bcp47 = 'es';
 
 <body <?php body_class(); ?>>
   <div class="bg-lights" aria-hidden="true">
-    <span class="bg-lights__orb bg-lights__orb--1"></span>
     <span class="bg-lights__orb bg-lights__orb--2"></span>
-    <span class="bg-lights__orb bg-lights__orb--3"></span>
   </div>
   <div id="skip"><a href="#content"><?= $skip ?></a></div>
   <?php
@@ -94,7 +101,8 @@ elseif ($current_language === 'es_ES') $lang_bcp47 = 'es';
   <header id="header" class="l-header" role="banner">
     <div class="l-header__content">
       <a class="l-header__logo" href="<?= home_url() ?>" aria-label="Maplink Developers — página inicial">
-        <img src="<?= get_stylesheet_directory_uri() . '/' . ASSETS_DIR ?>/img/logo.webp" alt="Maplink Developers" fetchpriority="high" width="160" height="40">
+        <img src="<?= get_stylesheet_directory_uri() . '/' . ASSETS_DIR ?>/img/logo.webp" class="l-header__logo-dark" alt="Maplink Developers" fetchpriority="high" width="160" height="40">
+        <img src="<?= get_stylesheet_directory_uri() . '/' . ASSETS_DIR ?>/img/logo-color.svg" class="l-header__logo-light" alt="Maplink Developers" width="162" height="40">
       </a>
 
       <div class="l-header__search" id="search">
@@ -123,6 +131,11 @@ elseif ($current_language === 'es_ES') $lang_bcp47 = 'es';
           <li class="c-nav__link " title="<?= $status_link[1] ?>">
             <a target="_blank" rel="nofollow" href="<?= get_field("link_status", $page_home_id) ?>" title="<?= $status_link[1] ?>">
               <?= $status_link[0] ?>
+            </a>
+          </li>
+          <li class="c-nav__link " title="API Viewer">
+            <a target="_blank" rel="nofollow" href="https://apiviewer.maplink.global/" title="API Viewer">
+              API Viewer
             </a>
           </li>
         </ul>
@@ -156,6 +169,10 @@ elseif ($current_language === 'es_ES') $lang_bcp47 = 'es';
           </a>
         <?php endif; ?>
 
+        <button type="button" class="js-theme-toggle l-header__theme-toggle" role="switch" aria-checked="true" aria-label="<?= esc_attr($dark_theme_label) ?>" title="<?= esc_attr($dark_theme_label) ?>">
+          <svg class="icon-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+          <svg class="icon-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        </button>
         <button type="button" class="icon-search js-search-button l-header__search-icon" aria-label="<?= $current_language === 'en_US' ? 'Open search' : ($current_language === 'es_ES' ? 'Abrir búsqueda' : 'Abrir busca') ?>" aria-expanded="false" aria-controls="searchMobile"></button>
         <button type="button" class="icon-menu js-mobile-btn mobile-icon" aria-label="<?= $current_language === 'en_US' ? 'Open menu' : ($current_language === 'es_ES' ? 'Abrir menú' : 'Abrir menu') ?>" aria-expanded="false" aria-controls="nav"></button>
       </div>

@@ -1,5 +1,6 @@
 import "../scss/style.scss";
 import "./menu";
+import "./theme";
 import debounce from "./debounce";
 import { handleScroll } from "./scroll";
 

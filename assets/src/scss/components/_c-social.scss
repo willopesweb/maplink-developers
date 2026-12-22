@@ -6,7 +6,7 @@ $component-name: c-social;
 
 	& a {
 		align-items: center;
-		color: rgba(255, 255, 255, 0.6);
+		color: rgba(var(--overlay-rgb), 0.6);
 		display: inline-flex;
 		font-size: rem(20);
 		justify-content: center;

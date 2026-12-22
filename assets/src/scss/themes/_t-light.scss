@@ -1,0 +1,45 @@
+/* Light theme — .light-theme on <html>, see header.php and theme.ts.
+   Palette and flat look from apiviewer.maplink.global */
+:root.light-theme {
+	--body-background-color: #f2f2f2;
+	--color-on-navy-muted: rgba(22, 22, 22, 0.7);
+	--header-background: rgba(242, 242, 242, 0.85);
+	--header-background-scrolled: rgba(242, 242, 242, 0.95);
+	--overlay-rgb: 22, 22, 22;
+	--panel-background: #f2f2f2;
+	--quote-background: #ede2fb;
+	--text-color-1: #161616;
+	--text-color-2: #161616;
+	--text-color-3: rgba(22, 22, 22, 0.7);
+
+	/* Darkest brand orange, readable as text on light gray */
+	--theme-color-2: #b34700;
+	--theme-color-3: #4b007f;
+	--theme-color-4: rgba(22, 22, 22, 0.12);
+	color-scheme: light;
+
+	/* Flat background: no grid, lights or glow */
+	body::before,
+	.bg-lights,
+	.l-page__header::before {
+		display: none;
+	}
+
+	.l-home__api:not(:hover),
+	.c-post:not(:hover) {
+		background-color: #fff;
+	}
+
+	.l-header__search-form {
+		border-color: rgba(22, 22, 22, 0.45);
+	}
+
+	.l-header__search-form input::placeholder {
+		color: rgba(22, 22, 22, 0.6);
+	}
+
+	/* "screen" washes the image out on a light background */
+	.l-home__about-visual img {
+		mix-blend-mode: normal;
+	}
+}

@@ -1,8 +1,8 @@
 $layout-name: c-post;
 
 .#{$layout-name} {
-	background-color: rgba(255, 255, 255, 0.04);
-	border: 1px solid rgba(255, 255, 255, 0.08);
+	background-color: rgba(var(--overlay-rgb), 0.04);
+	border: 1px solid rgba(var(--overlay-rgb), 0.08);
 	border-radius: rem(16);
 	display: flex;
 	flex-direction: column;
@@ -14,7 +14,7 @@ $layout-name: c-post;
 	&:hover,
 	&:active,
 	&:focus {
-		background-color: rgba(255, 255, 255, 0.07);
+		background-color: rgba(var(--overlay-rgb), 0.07);
 		border-color: rgba(255, 103, 0, 0.5);
 
 		.c-post__title {

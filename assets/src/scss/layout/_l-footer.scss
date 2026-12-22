@@ -2,8 +2,8 @@ $layout-name: l-footer;
 
 .#{$layout-name} {
 	@include container;
-	background-color: var(--color-navy);
-	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	background-color: var(--body-background-color);
+	border-top: 1px solid rgba(var(--overlay-rgb), 0.12);
 	color: var(--color-on-navy-muted);
 
 	&__content {

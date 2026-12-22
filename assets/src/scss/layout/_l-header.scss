@@ -6,8 +6,8 @@ $desktop: 1200;
 .#{$layout-name} {
 	@include container;
 	backdrop-filter: blur(24px) saturate(180%);
-	background: rgba(8, 6, 18, 0.6);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	background: var(--header-background);
+	border-bottom: 1px solid rgba(var(--overlay-rgb), 0.06);
 	left: 0;
 	position: sticky;
 	right: 0;
@@ -18,8 +18,8 @@ $desktop: 1200;
 
 	&.is-scrolled {
 		backdrop-filter: blur(32px) saturate(200%);
-		background: rgba(8, 6, 18, 0.88);
-		border-bottom-color: rgba(255, 255, 255, 0.1);
+		background: var(--header-background-scrolled);
+		border-bottom-color: rgba(var(--overlay-rgb), 0.1);
 	}
 
 	&__content {
@@ -34,7 +34,7 @@ $desktop: 1200;
 	}
 
 	&__languages-mobile {
-		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		border-bottom: 1px solid rgba(var(--overlay-rgb), 0.1);
 
 		@include breakpoint($desktop) {
 			display: none;
@@ -48,7 +48,7 @@ $desktop: 1200;
 			padding-top: rem(5);
 
 			a {
-				color: rgba(255, 255, 255, 0.75);
+				color: rgba(var(--overlay-rgb), 0.75);
 				transition: var(--theme-transition);
 
 				&:hover,
@@ -68,15 +68,15 @@ $desktop: 1200;
 
 			select {
 				background-color: transparent;
-				border: 1px solid rgba(255, 255, 255, 0.2);
+				border: 1px solid rgba(var(--overlay-rgb), 0.2);
 				border-radius: 9999px;
-				color: rgba(255, 255, 255, 0.7);
+				color: rgba(var(--overlay-rgb), 0.7);
 				font-family: var(--theme-font-family);
 				font-size: rem(14);
 				min-width: rem(120);
 
 				&:hover {
-					border-color: rgba(255, 255, 255, 0.5);
+					border-color: rgba(var(--overlay-rgb), 0.5);
 					color: var(--text-color-2);
 				}
 			}
@@ -116,13 +116,22 @@ $desktop: 1200;
 			max-width: 100%;
 			object-fit: contain;
 		}
+
+		.l-header__logo-light,
+		.light-theme & .l-header__logo-dark {
+			display: none;
+		}
+
+		.light-theme & .l-header__logo-light {
+			display: block;
+		}
 	}
 
 	.icon-menu {
 		align-items: center;
 		background: none;
 		border: none;
-		color: rgba(255, 255, 255, 0.75);
+		color: rgba(var(--overlay-rgb), 0.75);
 		cursor: pointer;
 		display: inline-flex;
 		font-size: rem(40);
@@ -143,11 +152,47 @@ $desktop: 1200;
 		}
 	}
 
+	&__theme-toggle {
+		align-items: center;
+		background: none;
+		border: none;
+		color: rgba(var(--overlay-rgb), 0.75);
+		cursor: pointer;
+		display: inline-flex;
+		flex-shrink: 0;
+		justify-content: center;
+		min-height: 44px;
+		min-width: 44px;
+		padding: 0;
+		transition: var(--theme-transition);
+
+		&:hover,
+		&:focus,
+		&:active {
+			color: var(--theme-color-2);
+		}
+
+		svg {
+			height: rem(22);
+			width: rem(22);
+		}
+
+		/* Shows the current theme: moon when dark, sun when light */
+		.icon-theme-sun,
+		.light-theme & .icon-theme-moon {
+			display: none;
+		}
+
+		.light-theme & .icon-theme-sun {
+			display: block;
+		}
+	}
+
 	&__search-icon {
 		align-items: center;
 		background: none;
 		border: none;
-		color: rgba(255, 255, 255, 0.75);
+		color: rgba(var(--overlay-rgb), 0.75);
 		cursor: pointer;
 		display: inline-flex;
 		font-size: rem(30);
@@ -179,7 +224,7 @@ $desktop: 1200;
 	}
 
 	&__search-mobile {
-		background: linear-gradient(to bottom, rgba(24, 17, 41, 0.99) 0%, rgba(8, 6, 18, 1) 100%);
+		background: var(--panel-background);
 		box-shadow: var(--theme-box-shadow);
 		left: 0;
 		opacity: 0;
@@ -207,7 +252,7 @@ $desktop: 1200;
 	}
 
 	&__search-form {
-		border: 1px solid rgba(255, 255, 255, 0.15);
+		border: 1px solid rgba(var(--overlay-rgb), 0.15);
 		border-radius: rem(8);
 		display: flex;
 		flex-direction: row;
@@ -233,7 +278,7 @@ $desktop: 1200;
 			width: 100%;
 
 			&::placeholder {
-				color: rgba(255, 255, 255, 0.4);
+				color: rgba(var(--overlay-rgb), 0.4);
 			}
 
 			&:focus,
@@ -247,7 +292,7 @@ $desktop: 1200;
 	&__search-button {
 		background-color: transparent;
 		border: 0;
-		color: rgba(255, 255, 255, 0.5);
+		color: rgba(var(--overlay-rgb), 0.5);
 		cursor: pointer;
 		font-family: var(--theme-font-family);
 		font-weight: 700;
